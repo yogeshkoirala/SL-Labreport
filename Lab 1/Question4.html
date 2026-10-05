@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capitalize First Letter</title>
+</head>
+<body>
+
+    <h2>Capitalize First Letter of Each Word</h2>
+
+    <input type="text" id="text" placeholder="Enter a string">
+    <button onclick="capitalizeWords()">Convert</button>
+
+    <p id="result"></p>
+
+    <script>
+        function capitalizeWords() {
+            let str = document.getElementById("text").value;
+
+            let words = str.split(" ");
+
+            for (let i = 0; i < words.length; i++) {
+                words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+            }
+
+            let result = words.join(" ");
+
+            document.getElementById("result").innerHTML =
+                "Result: " + result;
+        }
+    </script>
+
+</body>
+</html>

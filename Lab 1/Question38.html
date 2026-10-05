@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 3px;
+            border: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        #para {
+            font-size: 12pt;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>JavaScript Button Events</h2>
+
+<button onclick="changeBackground()">
+    Change Background
+</button>
+
+<button onclick="changeParaBackground()">
+    Change Paragraph Background
+</button>
+
+<button onclick="hidePara()">
+    Hide Paragraph
+</button>
+
+<button onclick="showPara()">
+    Show Paragraph
+</button>
+
+<button onclick="increaseFont()">
+    Increase Font Size by 2pt
+</button>
+
+<button onclick="decreaseFont()">
+    Decrease Font Size by 2pt
+</button>
+
+<button onclick="resetFont()">
+    Reset Font into 12pt
+</button>
+
+<button onclick="changeTextColor()">
+    Change Text Color
+</button>
+
+
+<p id="para">
+    This is a paragraph. Click the buttons above to perform
+    different events using JavaScript.
+</p>
+
+
+<script>
+
+    let fontSize = 12;
+
+    // Change Body Background
+    function changeBackground() {
+        document.body.style.backgroundColor = "lightblue";
+    }
+
+
+    // Change Paragraph Background
+    function changeParaBackground() {
+        document.getElementById("para").style.backgroundColor = "yellow";
+    }
+
+
+    // Hide Paragraph
+    function hidePara() {
+        document.getElementById("para").style.display = "none";
+    }
+
+
+    // Show Paragraph
+    function showPara() {
+        document.getElementById("para").style.display = "block";
+    }
+
+
+    // Increase Font Size by 2pt
+    function increaseFont() {
+        fontSize = fontSize + 2;
+        document.getElementById("para").style.fontSize =
+            fontSize + "pt";
+    }
+
+
+    // Decrease Font Size by 2pt
+    function decreaseFont() {
+        if (fontSize > 2) {
+            fontSize = fontSize - 2;
+        }
+
+        document.getElementById("para").style.fontSize =
+            fontSize + "pt";
+    }
+
+
+    // Reset Font Size to 12pt
+    function resetFont() {
+        fontSize = 12;
+
+        document.getElementById("para").style.fontSize =
+            "12pt";
+    }
+
+
+    // Change Text Color
+    function changeTextColor() {
+        document.getElementById("para").style.color = "red";
+    }
+
+</script>
+
+</body>
+</html>

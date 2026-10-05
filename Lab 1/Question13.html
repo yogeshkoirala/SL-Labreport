@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Array Elements</title>
+</head>
+<body>
+
+    <h2>Join Array Elements into a String</h2>
+
+    <label>Enter array elements:</label>
+    <input type="text" id="arrayInput" placeholder="Red, Green, Blue, Yellow">
+
+    <button onclick="joinArray()">Join Array</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function joinArray() {
+
+            let colors = document.getElementById("arrayInput").value.split(",");
+
+            let joinedString = colors.join(" ");
+
+            document.getElementById("result").innerHTML =
+                "Joined String: " + joinedString;
+        }
+    </script>
+
+</body>
+</html>

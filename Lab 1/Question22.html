@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Blank String</title>
+</head>
+<body>
+
+    <h2>Check Whether String is Blank</h2>
+
+    <input type="text" id="text" placeholder="Enter a string">
+
+    <br><br>
+
+    <button onclick="checkString()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkString() {
+
+            let str = document.getElementById("text").value;
+
+            if (str.trim() === "") {
+                document.getElementById("result").innerHTML =
+                    "The string is blank.";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "The string is not blank.";
+            }
+        }
+    </script>
+
+</body>
+</html>

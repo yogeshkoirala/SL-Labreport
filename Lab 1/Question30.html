@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>50 Countries</title>
+</head>
+
+<body>
+
+    <h2>50 Countries</h2>
+
+    <table id="countryTable"></table>
+
+    <script>
+
+        // Countries array
+        let countries = [
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola",
+            "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus",
+            "Belgium", "Belize", "Benin", "Bhutan", "Bolivia",
+            "Brazil", "Bulgaria", "Cambodia", "Cameroon", "Canada",
+            "Chile", "China", "Colombia", "Croatia", "Cuba",
+            "Denmark", "Ecuador", "Egypt", "Estonia", "Ethiopia",
+            "Finland", "France", "Georgia", "Germany", "Ghana",
+            "Greece", "Guatemala", "Haiti", "Honduras", "Hungary",
+            "Iceland", "India", "Indonesia", "Iran", "Iraq"
+        ];
+
+        let table = document.getElementById("countryTable");
+
+        // Table styling
+        table.style.borderCollapse = "collapse";
+        table.style.margin = "20px";
+
+        // Display 6 countries in each row
+        for (let i = 0; i < countries.length; i += 6) {
+
+            let row = document.createElement("tr");
+
+            for (let j = i; j < i + 6 && j < countries.length; j++) {
+
+                let cell = document.createElement("td");
+
+                cell.textContent = countries[j];
+
+                cell.style.border = "1px solid black";
+                cell.style.padding = "15px";
+                cell.style.textAlign = "center";
+                cell.style.fontSize = "16px";
+
+                row.appendChild(cell);
+            }
+
+            table.appendChild(row);
+        }
+
+    </script>
+
+</body>
+</html>

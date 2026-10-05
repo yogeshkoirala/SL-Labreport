@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Display Colors</title>
+</head>
+<body>
+
+    <h2>Color Choices</h2>
+
+    <p id="result"></p>
+
+    <script>
+        function displayColors() {
+
+            var color = ["Blue", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow"];
+            var o = ["th", "st", "nd", "rd"];
+
+            var result = "";
+
+            for (var i = 0; i < color.length; i++) {
+
+                var number = i + 1;
+
+                if (number == 1) {
+                    result += number + o[1] + " choice is " + color[i] + ".<br>";
+                }
+                else if (number == 2) {
+                    result += number + o[2] + " choice is " + color[i] + ".<br>";
+                }
+                else if (number == 3) {
+                    result += number + o[3] + " choice is " + color[i] + ".<br>";
+                }
+                else {
+                    result += number + o[0] + " choice is " + color[i] + ".<br>";
+                }
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+
+        displayColors();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analog Clock</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #2db1d8;
+            font-family: Arial, sans-serif;
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 8px solid black;
+            border-radius: 50%;
+            background-color: white;
+            position: relative;
+        }
+
+        .number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .number span {
+            display: block;
+            margin-top: 5px;
+        }
+
+        .n12 {
+            transform: rotate(0deg);
+        }
+
+        .n1 {
+            transform: rotate(30deg);
+        }
+
+        .n2 {
+            transform: rotate(60deg);
+        }
+
+        .n3 {
+            transform: rotate(90deg);
+        }
+
+        .n4 {
+            transform: rotate(120deg);
+        }
+
+        .n5 {
+            transform: rotate(150deg);
+        }
+
+        .n6 {
+            transform: rotate(180deg);
+        }
+
+        .n7 {
+            transform: rotate(210deg);
+        }
+
+        .n8 {
+            transform: rotate(240deg);
+        }
+
+        .n9 {
+            transform: rotate(270deg);
+        }
+
+        .n10 {
+            transform: rotate(300deg);
+        }
+
+        .n11 {
+            transform: rotate(330deg);
+        }
+
+        /* Correct number direction */
+        .number span {
+            display: inline-block;
+        }
+
+        .n1 span {
+            transform: rotate(-30deg);
+        }
+
+        .n2 span {
+            transform: rotate(-60deg);
+        }
+
+        .n3 span {
+            transform: rotate(-90deg);
+        }
+
+        .n4 span {
+            transform: rotate(-120deg);
+        }
+
+        .n5 span {
+            transform: rotate(-150deg);
+        }
+
+        .n6 span {
+            transform: rotate(-180deg);
+        }
+
+        .n7 span {
+            transform: rotate(-210deg);
+        }
+
+        .n8 span {
+            transform: rotate(-240deg);
+        }
+
+        .n9 span {
+            transform: rotate(-270deg);
+        }
+
+        .n10 span {
+            transform: rotate(-300deg);
+        }
+
+        .n11 span {
+            transform: rotate(-330deg);
+        }
+
+        /* Clock hands */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            border-radius: 10px;
+        }
+
+        .hour {
+            width: 7px;
+            height: 75px;
+            background-color: black;
+        }
+
+        .minute {
+            width: 5px;
+            height: 105px;
+            background-color: black;
+        }
+
+        .second {
+            width: 2px;
+            height: 120px;
+            background-color: red;
+        }
+
+        /* Center point */
+        .center {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background-color: black;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock">
+
+        <div class="number n12"><span>12</span></div>
+        <div class="number n1"><span>1</span></div>
+        <div class="number n2"><span>2</span></div>
+        <div class="number n3"><span>3</span></div>
+        <div class="number n4"><span>4</span></div>
+        <div class="number n5"><span>5</span></div>
+        <div class="number n6"><span>6</span></div>
+        <div class="number n7"><span>7</span></div>
+        <div class="number n8"><span>8</span></div>
+        <div class="number n9"><span>9</span></div>
+        <div class="number n10"><span>10</span></div>
+        <div class="number n11"><span>11</span></div>
+
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+
+        <div class="center"></div>
+
+    </div>
+
+
+    <script>
+
+        function updateClock() {
+
+            let now = new Date();
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            // Calculate angles
+            let hourAngle = (hours % 12) * 30 + minutes * 0.5;
+            let minuteAngle = minutes * 6 + seconds * 0.1;
+            let secondAngle = seconds * 6;
+
+            // Rotate clock hands
+            document.getElementById("hour").style.transform =
+                `rotate(${hourAngle}deg)`;
+
+            document.getElementById("minute").style.transform =
+                `rotate(${minuteAngle}deg)`;
+
+            document.getElementById("second").style.transform =
+                `rotate(${secondAngle}deg)`;
+        }
+
+        // Update every second
+        setInterval(updateClock, 1000);
+
+        // Show clock immediately
+        updateClock();
+
+    </script>
+
+</body>
+</html>

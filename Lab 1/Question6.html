@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Days Left Until Christmas</title>
+</head>
+<body>
+
+    <h2>Days Left Until Christmas</h2>
+
+    <button onclick="calculateDays()">Calculate</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateDays() {
+
+            let today = new Date();
+            let year = today.getFullYear();
+
+            // Christmas date
+            let christmas = new Date(year, 11, 25);
+
+            // If Christmas has already passed, use next year's Christmas
+            if (today > christmas) {
+                christmas = new Date(year + 1, 11, 25);
+            }
+
+            // Calculate difference in milliseconds
+            let difference = christmas - today;
+
+            // Convert milliseconds into days
+            let days = Math.ceil(difference / (1000 * 60 * 60 * 24));
+
+            document.getElementById("result").innerHTML =
+                "There are " + days + " days left until Christmas.";
+        }
+    </script>
+
+</body>
+</html>

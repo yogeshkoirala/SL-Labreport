@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form Validation</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            font-size:13px;
+        }
+
+        .container{
+            width:400px;
+            margin:25px auto;
+            background:white;
+            padding:15px 18px;
+            border-radius:5px;
+            box-shadow:0 0 8px gray;
+        }
+
+        h2{
+            text-align:center;
+            font-size:20px;
+            margin:5px 0 15px;
+        }
+
+        label{
+            font-weight:bold;
+            font-size:13px;
+        }
+
+        input, textarea, select{
+            width:100%;
+            padding:6px;
+            margin:4px 0 10px;
+            box-sizing:border-box;
+            font-size:12px;
+        }
+
+        textarea{
+            height:55px;
+            resize:none;
+        }
+
+        .gender{
+            margin:4px 0 8px;
+        }
+
+        .gender input{
+            width:auto;
+            margin:0 3px 0 0;
+        }
+
+        button{
+            width:100%;
+            padding:8px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+            font-size:14px;
+            margin-top:5px;
+        }
+
+        .error{
+            color:red;
+            font-size:12px;
+            margin-bottom:8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Address</label>
+<textarea id="address"></textarea>
+
+<label>Username</label>
+<input type="text" id="username">
+
+<label>Email</label>
+<input type="text" id="email">
+
+<label>Password</label>
+<input type="password" id="password">
+
+<label>Website</label>
+<input type="text" id="website">
+
+<label>Phone</label>
+<input type="text" id="phone">
+
+<label>Gender</label>
+
+<div class="gender">
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female"> Female
+</div>
+
+<br>
+
+<label>Course</label>
+
+<select id="course">
+<option value="">--Select Course--</option>
+<option>BCA</option>
+<option>BIT</option>
+<option>BIM</option>
+<option>BSc CSIT</option>
+</select>
+
+<div class="error" id="error"></div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+    let name=document.getElementById("name").value.trim();
+    let address=document.getElementById("address").value.trim();
+    let username=document.getElementById("username").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let password=document.getElementById("password").value;
+    let phone=document.getElementById("phone").value.trim();
+    let course=document.getElementById("course").value;
+
+    let gender=document.getElementsByName("gender");
+
+    let error=document.getElementById("error");
+
+    error.innerHTML="";
+
+    if(name=="" || /\d/.test(name)){
+        error.innerHTML="Invalid Name";
+        return false;
+    }
+
+    if(address==""){
+        error.innerHTML="Address is required";
+        return false;
+    }
+
+    if(!/^[A-Za-z0-9_]+$/.test(username)){
+        error.innerHTML="Invalid Username";
+        return false;
+    }
+
+    if(email=="" || !email.includes("@")){
+        error.innerHTML="Invalid Email";
+        return false;
+    }
+
+    let passPattern=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if(!passPattern.test(password)){
+        error.innerHTML="Password must contain at least 8 characters, one uppercase, one lowercase, one digit and one special character.";
+        return false;
+    }
+
+    let phonePattern=/^(98|97|96)\d{8}$/;
+
+    if(!phonePattern.test(phone)){
+        error.innerHTML="Invalid Phone Number";
+        return false;
+    }
+
+    let selected=false;
+
+    for(let i=0;i<gender.length;i++){
+        if(gender[i].checked){
+            selected=true;
+        }
+    }
+
+    if(!selected){
+        error.innerHTML="Select Gender";
+        return false;
+    }
+
+    if(course==""){
+        error.innerHTML="Select Course";
+        return false;
+    }
+
+    alert("Form Submitted Successfully!");
+
+    return true;
+
+}
+
+</script>
+
+</body>
+</html>

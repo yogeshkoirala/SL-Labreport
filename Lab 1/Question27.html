@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Manipulation</title>
+</head>
+<body>
+
+    <h2>DOM Manipulation</h2>
+
+    <!-- Four paragraph elements -->
+    <p id="p1">First Paragraph</p>
+    <p id="p2">Second Paragraph</p>
+    <p id="p3">Third Paragraph</p>
+    <p id="p4">Original Fourth Paragraph</p>
+
+
+    <script>
+
+        // a. Get the first paragraph using querySelector()
+        let firstParagraph = document.querySelector("p");
+        console.log("First Paragraph:", firstParagraph.textContent);
+
+
+        // b. Get each paragraph using its ID
+        let paragraph1 = document.querySelector("#p1");
+        let paragraph2 = document.querySelector("#p2");
+        let paragraph3 = document.querySelector("#p3");
+        let paragraph4 = document.querySelector("#p4");
+
+        console.log(paragraph1.textContent);
+        console.log(paragraph2.textContent);
+        console.log(paragraph3.textContent);
+        console.log(paragraph4.textContent);
+
+
+        // c. Get all paragraphs as a NodeList
+        let paragraphs = document.querySelectorAll("p");
+
+        console.log("All Paragraphs:", paragraphs);
+
+
+        // d. Loop through NodeList and get text content
+        paragraphs.forEach(function(paragraph) {
+            console.log(paragraph.textContent);
+        });
+
+
+        // e. Set text content of the fourth paragraph
+        paragraph4.textContent = "Fourth Paragraph";
+
+
+        // f. Set ID and class attributes
+        paragraph1.setAttribute("id", "first");
+        paragraph1.setAttribute("class", "paragraph");
+
+        paragraph2.id = "second";
+        paragraph2.className = "paragraph";
+
+        paragraph3.setAttribute("id", "third");
+        paragraph3.classList.add("paragraph");
+
+        paragraph4.setAttribute("id", "fourth");
+        paragraph4.setAttribute("class", "paragraph");
+
+
+        // g. Change style of each paragraph using JavaScript
+        paragraphs.forEach(function(paragraph) {
+
+            paragraph.style.backgroundColor = "lightgray";
+            paragraph.style.border = "2px solid black";
+            paragraph.style.fontSize = "20px";
+            paragraph.style.fontFamily = "Arial";
+            paragraph.style.padding = "10px";
+            paragraph.style.margin = "10px";
+        });
+
+
+        // h. First and third = Green
+        //    Second and fourth = Red
+        paragraphs.forEach(function(paragraph, index) {
+
+            if (index === 0 || index === 2) {
+                paragraph.style.color = "green";
+            } else {
+                paragraph.style.color = "red";
+            }
+        });
+
+
+        // i. Set text content, id and class to each paragraph
+        paragraph1.textContent = "First Paragraph";
+        paragraph1.id = "firstParagraph";
+        paragraph1.className = "paragraphOne";
+
+        paragraph2.textContent = "Second Paragraph";
+        paragraph2.id = "secondParagraph";
+        paragraph2.className = "paragraphTwo";
+
+        paragraph3.textContent = "Third Paragraph";
+        paragraph3.id = "thirdParagraph";
+        paragraph3.className = "paragraphThree";
+
+        paragraph4.textContent = "Fourth Paragraph";
+        paragraph4.id = "fourthParagraph";
+        paragraph4.className = "paragraphFour";
+
+    </script>
+
+</body>
+</html>

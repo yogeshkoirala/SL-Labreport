@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Larger and Smaller Number</title>
+</head>
+<body>
+
+    <h2>Find Larger and Smaller Number</h2>
+
+    <input type="number" id="num1" placeholder="Enter first integer">
+    <br><br>
+
+    <input type="number" id="num2" placeholder="Enter second integer">
+    <br><br>
+
+    <button onclick="findNumbers()">Find</button>
+
+    <p id="result"></p>
+
+    <script>
+        function findNumbers() {
+
+            let num1 = Number(document.getElementById("num1").value);
+            let num2 = Number(document.getElementById("num2").value);
+
+            let larger;
+            let smaller;
+
+            if (num1 > num2) {
+                larger = num1;
+                smaller = num2;
+            } else {
+                larger = num2;
+                smaller = num1;
+            }
+
+            document.getElementById("result").innerHTML =
+                "Larger Number: " + larger + "<br>" +
+                "Smaller Number: " + smaller;
+        }
+    </script>
+
+</body>
+</html>

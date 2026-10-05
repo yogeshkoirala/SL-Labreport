@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Array</title>
+</head>
+<body>
+
+    <h2>Check Whether Input is an Array or Not</h2>
+
+    <button onclick="checkArray()">Check</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkArray() {
+
+            // Array input
+            let arrayInput = [10, 20, 30, 40, 50];
+
+            // Non-array input
+            let nonArrayInput = "Hello World";
+
+            // Check array
+            let result1 = Array.isArray(arrayInput);
+
+            // Check non-array
+            let result2 = Array.isArray(nonArrayInput);
+
+            // Display output
+            document.getElementById("result").innerHTML =
+                "Input 1: " + arrayInput + "<br>" +
+                "Is Array: " + result1 + "<br><br>" +
+
+                "Input 2: " + nonArrayInput + "<br>" +
+                "Is Array: " + result2;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Current Date</title>
+</head>
+<body>
+
+    <h2>Current Date</h2>
+
+    <button onclick="showDate()">Show Current Date</button>
+
+    <p id="result"></p>
+
+    <script>
+        function showDate() {
+
+            let date = new Date();
+
+            let day = date.getDate();
+            let month = date.getMonth() + 1;
+            let year = date.getFullYear();
+
+            // Add 0 before single digit day and month
+            if (day < 10) {
+                day = "0" + day;
+            }
+
+            if (month < 10) {
+                month = "0" + month;
+            }
+
+            let output = 
+                "mm-dd-yyyy: " + month + "-" + day + "-" + year + "<br>" +
+                "mm/dd/yyyy: " + month + "/" + day + "/" + year + "<br>" +
+                "dd-mm-yyyy: " + day + "-" + month + "-" + year + "<br>" +
+                "dd/mm/yyyy: " + day + "/" + month + "/" + year;
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Person Account</title>
+</head>
+<body>
+
+    <h2>Person Account</h2>
+
+    <button onclick="showAccount()">Show Account Information</button>
+    <button onclick="addIncome()">Add Income</button>
+    <button onclick="addExpense()">Add Expense</button>
+
+    <p id="output"></p>
+
+    <script>
+        const personAccount = {
+            firstName: "Yogesh",
+            lastName: "Koirala",
+
+            incomes: [
+                { description: "Salary", amount: 30000 },
+                { description: "Freelance", amount: 10000 }
+            ],
+
+            expenses: [
+                { description: "Food", amount: 5000 },
+                { description: "Transport", amount: 3000 }
+            ],
+
+            totalIncome: function () {
+                return this.incomes.reduce(
+                    (total, income) => total + income.amount, 0
+                );
+            },
+
+            totalExpense: function () {
+                return this.expenses.reduce(
+                    (total, expense) => total + expense.amount, 0
+                );
+            },
+
+            accountInfo: function () {
+                return `
+                    Name: ${this.firstName} ${this.lastName}<br>
+                    Total Income: ${this.totalIncome()}<br>
+                    Total Expense: ${this.totalExpense()}<br>
+                    Account Balance: ${this.accountBalance()}
+                `;
+            },
+
+            addIncome: function (description, amount) {
+                this.incomes.push({
+                    description: description,
+                    amount: amount
+                });
+            },
+
+            addExpense: function (description, amount) {
+                this.expenses.push({
+                    description: description,
+                    amount: amount
+                });
+            },
+
+            accountBalance: function () {
+                return this.totalIncome() - this.totalExpense();
+            }
+        };
+
+        function showAccount() {
+            document.getElementById("output").innerHTML =
+                personAccount.accountInfo();
+        }
+
+        function addIncome() {
+            personAccount.addIncome("Bonus", 5000);
+            showAccount();
+        }
+
+        function addExpense() {
+            personAccount.addExpense("Shopping", 2000);
+            showAccount();
+        }
+    </script>
+
+</body>
+</html>

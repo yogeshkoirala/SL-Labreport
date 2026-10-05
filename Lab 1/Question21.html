@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekend Date</title>
+</head>
+<body>
+
+    <h2>Get Weekend Date</h2>
+
+    <button onclick="getWeekend()">Show Weekend Dates</button>
+
+    <p id="result"></p>
+
+    <script>
+        function getWeekend() {
+
+            let today = new Date();
+
+            // Get the day of the week
+            // Sunday = 0, Monday = 1, ..., Saturday = 6
+            let day = today.getDay();
+
+            // Find Saturday
+            let saturday = new Date(today);
+            saturday.setDate(today.getDate() + (6 - day));
+
+            // Find Sunday
+            let sunday = new Date(saturday);
+            sunday.setDate(saturday.getDate() + 1);
+
+            document.getElementById("result").innerHTML =
+                "Saturday: " + saturday.toDateString() + "<br>" +
+                "Sunday: " + sunday.toDateString();
+        }
+    </script>
+
+</body>
+</html>

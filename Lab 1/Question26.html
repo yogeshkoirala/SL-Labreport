@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ten Most Frequent Words</title>
+</head>
+<body>
+
+    <h2>Ten Most Frequent Words</h2>
+
+    <textarea id="text" rows="8" cols="60"
+        placeholder="Enter a paragraph"></textarea>
+
+    <br><br>
+
+    <button onclick="showFrequentWords()">Find Words</button>
+
+    <p id="result"></p>
+
+    <script>
+        function tenMostFrequentWords(str) {
+
+            // Convert string to lowercase and split into words
+            let words = str.toLowerCase().match(/\b\w+\b/g);
+
+            if (words === null) {
+                return [];
+            }
+
+            // Count each word
+            let frequency = {};
+
+            for (let word of words) {
+                if (frequency[word]) {
+                    frequency[word]++;
+                } else {
+                    frequency[word] = 1;
+                }
+            }
+
+            // Convert object into array
+            let result = Object.entries(frequency);
+
+            // Sort according to frequency
+            result.sort(function(a, b) {
+                return b[1] - a[1];
+            });
+
+            // Return top 10 words
+            return result.slice(0, 10);
+        }
+
+        function showFrequentWords() {
+
+            let text = document.getElementById("text").value;
+
+            let result = tenMostFrequentWords(text);
+
+            let output = "";
+
+            for (let i = 0; i < result.length; i++) {
+                output += (i + 1) + ". " +
+                          result[i][0] + " - " +
+                          result[i][1] + " times<br>";
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>

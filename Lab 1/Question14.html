@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Array</title>
+</head>
+<body>
+
+    <h2>Sort Items of an Array</h2>
+
+    <label>Enter numbers separated by commas:</label>
+    <input type="text" id="arrayInput" placeholder="3,8,7,6,5,-4,-3,2,1">
+
+    <button onclick="sortArray()">Sort Array</button>
+
+    <p id="result"></p>
+
+    <script>
+        function sortArray() {
+
+            var arr1 = document.getElementById("arrayInput").value.split(",").map(Number);
+
+            arr1.sort(function(a, b) {
+                return a - b;
+            });
+
+            document.getElementById("result").innerHTML =
+                "Sorted Array: " + arr1.join(",");
+        }
+    </script>
+
+</body>
+</html>

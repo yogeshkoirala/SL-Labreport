@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 350px;
+            margin: 50px 0 0 10px;
+        }
+
+        .display {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 3px;
+            margin-bottom: 3px;
+        }
+
+        #screen {
+            height: 50px;
+            font-size: 25px;
+            text-align: right;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            height: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 5px;
+            background-color: #009900;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #007700;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+        }
+
+        .clear {
+            background-color: #009900;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <!-- Display and C button -->
+        <div class="display">
+            <input type="text" id="screen" readonly>
+            <button class="clear" onclick="clearScreen()">C</button>
+        </div>
+
+        <!-- Calculator Buttons -->
+        <div class="buttons">
+
+            <button onclick="displayValue('1')">1</button>
+            <button onclick="displayValue('2')">2</button>
+            <button onclick="displayValue('3')">3</button>
+            <button onclick="displayValue('/')">/</button>
+
+            <button onclick="displayValue('4')">4</button>
+            <button onclick="displayValue('5')">5</button>
+            <button onclick="displayValue('6')">6</button>
+            <button onclick="displayValue('*')">*</button>
+
+            <button onclick="displayValue('7')">7</button>
+            <button onclick="displayValue('8')">8</button>
+            <button onclick="displayValue('9')">9</button>
+            <button onclick="displayValue('-')">-</button>
+
+            <button onclick="displayValue('0')">0</button>
+            <button onclick="displayValue('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="displayValue('+')">+</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Display numbers and operators
+        function displayValue(value) {
+            document.getElementById("screen").value += value;
+        }
+
+        // Clear the screen
+        function clearScreen() {
+            document.getElementById("screen").value = "";
+        }
+
+        // Calculate result
+        function calculate() {
+            let expression = document.getElementById("screen").value;
+
+            try {
+                document.getElementById("screen").value = eval(expression);
+            }
+            catch {
+                document.getElementById("screen").value = "Error";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

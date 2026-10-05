@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Largest of Five Numbers</title>
+</head>
+<body>
+
+    <h2>Find Largest of Five Numbers</h2>
+
+    <script>
+        let num1 = Number(prompt("Enter first number:"));
+        let num2 = Number(prompt("Enter second number:"));
+        let num3 = Number(prompt("Enter third number:"));
+        let num4 = Number(prompt("Enter fourth number:"));
+        let num5 = Number(prompt("Enter fifth number:"));
+
+        let largest;
+
+        if (num1 >= num2 && num1 >= num3 && num1 >= num4 && num1 >= num5) {
+            largest = num1;
+        }
+        else if (num2 >= num1 && num2 >= num3 && num2 >= num4 && num2 >= num5) {
+            largest = num2;
+        }
+        else if (num3 >= num1 && num3 >= num2 && num3 >= num4 && num3 >= num5) {
+            largest = num3;
+        }
+        else if (num4 >= num1 && num4 >= num2 && num4 >= num3 && num4 >= num5) {
+            largest = num4;
+        }
+        else {
+            largest = num5;
+        }
+
+        alert("The largest number is: " + largest);
+    </script>
+
+</body>
+</html>

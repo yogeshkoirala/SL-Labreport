@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alphabetical Order</title>
+</head>
+<body>
+
+    <h2>Arrange Letters in Alphabetical Order</h2>
+
+    <input type="text" id="text" placeholder="Enter a string">
+
+    <button onclick="alphabeticalOrder()">Sort</button>
+
+    <p id="result"></p>
+
+    <script>
+        function alphabeticalOrder() {
+
+            let str = document.getElementById("text").value;
+
+            let result = str.split('').sort().join('');
+
+            document.getElementById("result").innerHTML =
+                "Alphabetical Order: " + result;
+        }
+    </script>
+
+</body>
+</html>

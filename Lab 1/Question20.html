@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Time Difference in Days</title>
+</head>
+<body>
+
+    <h2>Difference Between Two Dates</h2>
+
+    <label>Enter First Date:</label>
+    <input type="date" id="date1">
+
+    <br><br>
+
+    <label>Enter Second Date:</label>
+    <input type="date" id="date2">
+
+    <br><br>
+
+    <button onclick="getDifference()">Calculate Difference</button>
+
+    <p id="result"></p>
+
+    <script>
+        function getDifference() {
+
+            let date1 = new Date(document.getElementById("date1").value);
+            let date2 = new Date(document.getElementById("date2").value);
+
+            let difference = Math.abs(date2 - date1);
+
+            let days = difference / (1000 * 60 * 60 * 24);
+
+            document.getElementById("result").innerHTML =
+                "Time difference: " + days + " days";
+        }
+    </script>
+
+</body>
+</html>

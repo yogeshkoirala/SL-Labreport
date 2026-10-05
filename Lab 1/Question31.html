@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Even, Odd and Prime Numbers</title>
+
+    <style>
+        .number {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 20px;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .even {
+            background-color: green;
+        }
+
+        .odd {
+            background-color: blue;
+        }
+
+        .prime {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Even, Odd and Prime Numbers</h2>
+
+    <input type="number" id="userNumber" placeholder="Enter a number">
+    <button onclick="generateNumbers()">Generate</button>
+
+    <div id="output"></div>
+
+    <script>
+        function isPrime(num) {
+            if (num < 2) {
+                return false;
+            }
+
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function generateNumbers() {
+            let n = document.getElementById("userNumber").value;
+            let output = document.getElementById("output");
+
+            output.innerHTML = "";
+
+            for (let i = 1; i <= n; i++) {
+
+                let number = document.createElement("span");
+                number.innerHTML = i;
+                number.classList.add("number");
+
+                if (isPrime(i)) {
+                    number.classList.add("prime");
+                }
+                else if (i % 2 === 0) {
+                    number.classList.add("even");
+                }
+                else {
+                    number.classList.add("odd");
+                }
+
+                output.appendChild(number);
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Storage Management</title>
+    <style>
+        body{font-family:Arial;margin:20px}
+        input,button{padding:6px;margin:5px}
+        table,th,td{border:1px solid #000;border-collapse:collapse;padding:8px}
+        th{background:#ddd}
+    </style>
+</head>
+<body>
+
+<h2>Session Storage Management</h2>
+
+Key:
+<input type="text" id="key">
+
+Value:
+<input type="text" id="value">
+
+<br>
+
+<button onclick="store()">Store</button>
+<button onclick="readData()">Read</button>
+<button onclick="showAll()">Show All</button>
+<button onclick="del()">Delete</button>
+<button onclick="delAll()">Delete All</button>
+
+<h3 id="msg"></h3>
+
+<table id="tbl">
+    <tr>
+        <th>Key</th>
+        <th>Value</th>
+    </tr>
+</table>
+
+<script>
+function store(){
+    sessionStorage.setItem(key.value, value.value);
+    msg.innerHTML = "Stored Successfully";
+}
+
+function readData(){
+    msg.innerHTML = sessionStorage.getItem(key.value) || "Not Found";
+}
+
+function showAll(){
+    tbl.innerHTML = "<tr><th>Key</th><th>Value</th></tr>";
+    for(let i=0;i<sessionStorage.length;i++){
+        let k = sessionStorage.key(i);
+        tbl.innerHTML += `<tr><td>${k}</td><td>${sessionStorage.getItem(k)}</td></tr>`;
+    }
+}
+
+function del(){
+    sessionStorage.removeItem(key.value);
+    msg.innerHTML = "Deleted Successfully";
+    showAll();
+}
+
+function delAll(){
+    sessionStorage.clear();
+    msg.innerHTML = "All Data Deleted";
+    showAll();
+}
+</script>
+
+</body>
+</html>

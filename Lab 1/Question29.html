@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Numbers 0 to 100</title>
+</head>
+
+<body>
+
+    <h2>Numbers from 0 to 100</h2>
+
+    <div id="container"></div>
+
+    <script>
+
+        // Get the container
+        let container = document.getElementById("container");
+
+        // Style the container
+        container.style.display = "flex";
+        container.style.flexWrap = "wrap";
+        container.style.gap = "5px";
+        container.style.width = "700px";
+        container.style.margin = "0px";
+
+        // Function to check prime number
+        function isPrime(num) {
+
+            if (num < 2) {
+                return false;
+            }
+
+            for (let i = 2; i < num; i++) {
+
+                if (num % i === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+
+        // Create numbers from 0 to 100
+        for (let i = 0; i <= 100; i++) {
+
+            // Create a div for each number
+            let numberDiv = document.createElement("div");
+
+            numberDiv.textContent = i;
+
+            // Style each number
+            numberDiv.style.width = "50px";
+            numberDiv.style.height = "50px";
+            numberDiv.style.display = "flex";
+            numberDiv.style.justifyContent = "center";
+            numberDiv.style.alignItems = "center";
+            numberDiv.style.fontSize = "20px";
+            numberDiv.style.fontWeight = "bold";
+            numberDiv.style.color = "black";
+
+
+            // c. Prime numbers = Red
+            if (isPrime(i)) {
+
+                numberDiv.style.backgroundColor = "red";
+
+            }
+
+            // a. Even numbers = Green
+            else if (i % 2 === 0) {
+
+                numberDiv.style.backgroundColor = "green";
+
+            }
+
+            // b. Odd numbers = Yellow
+            else {
+
+                numberDiv.style.backgroundColor = "yellow";
+
+            }
+
+
+            // Append number to container
+            container.appendChild(numberDiv);
+        }
+
+    </script>
+
+</body>
+</html>
